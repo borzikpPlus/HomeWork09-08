@@ -12,7 +12,7 @@ Abonent::Abonent()
 
 }
 
-void Abonent::Init(const char* fullname, const char* extra_inf, int home_number, int work_number)
+void Abonent::Init(const char* fullname,int home_number, int work_number, const char* extra_inf)
 {
     if (this->fullname != nullptr)
     {
@@ -103,6 +103,28 @@ int Abonent::Getwork_number()
 {
 	return work_number;
 }
+
+void Abonent::Print()
+{
+    cout << "Name: " << fullname << endl;
+    cout << "User information: " << extra_inf << endl;
+    cout << "home number: " << home_number << endl;
+    cout << "work number: " << work_number << endl;
+}
+void Abonent::DeleteAbonent()
+{
+    if (fullname != nullptr)
+    {
+        delete[] fullname;
+    }
+    if (extra_inf != nullptr)
+    {
+        delete[] extra_inf;
+    }
+    home_number = 0;
+    work_number = 0;
+}
+
 
 
 
